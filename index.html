@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=def0171e-1395-48c5-adb6-45fad63dcb46
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SPORTRAIN ARGO — Plateforme IA Sport Mondiale | Les Mureaux (78)</title>
+<meta name="description" content="SPORTRAIN ARGO : démonstration de plateforme sportive. 25 agents en démo, 171 disciplines référencées. Offres Pro, Elite et Club. Les Mureaux (78)."/>
+<meta name="robots" content="index,follow"/>
+<meta property="og:title" content="SPORTRAIN ARGO — Plateforme IA Sport Mondiale"/>
+<meta property="og:description" content="Démonstration · 25 agents en démo · 171 disciplines référencées · Les Mureaux (78)"/>
+<meta property="og:image" content="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&q=80"/>
+<!--
+╔══════════════════════════════════════════════════╗
+║   SPORTRAIN ARGO — CONFIGURATION AVANT DÉPLOIEMENT ║
+╠══════════════════════════════════════════════════╣
+║ 1. Formspree  : formspree.io → New Form → ID     ║
+║    Remplacer FORMSPREE_ID dans CFG ci-dessous    ║
+║ 2. Stripe PRO / ELITE / CLUB :                   ║
+║    dashboard.stripe.com → Payment Links → Create ║
+║    Remplacer STRIPE_PRO / ELITE / CLUB           ║
+║ 3. Netlify : renommer index.html → Deploy        ║
+╚══════════════════════════════════════════════════╝
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,700;0,900;1,700&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════ DESIGN TOKENS ═══════ */
+:root{
+  --ink:#010407;--ink2:#06091a;
+  --blue:#0047e1;--blue2:#0033c4;
+  --cyan:#00d4ff;--green:#00e676;--gold:#e8b800;
+  --white:#edf1ff;--grey:#768ba0;--grey2:#374557;
+  --card:rgba(255,255,255,.035);--bord:rgba(255,255,255,.07);
+  --bbord:rgba(0,71,225,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Barlow',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+
+/* ═══════ GRILLE FOND ═══════ */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,71,225,.022)1px,transparent 1px),linear-gradient(90deg,rgba(0,71,225,.022)1px,transparent 1px);
+  background-size:64px 64px;}
+
+/* ═══════ LOADER ═══════ */
+#ld{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .5s;}
+.ld-t{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;letter-spacing:5px;color:#fff;}
+.ld-t b{color:var(--blue);}
+.ld-s{font-size:9px;letter-spacing:4px;color:var(--grey);text-transform:uppercase;}
+.ld-b{width:200px;height:2px;background:rgba(255,255,255,.07);overflow:hidden;}
+.ld-f{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:fill .85s ease forwards .4s;}
+@keyframes fill{to{width:100%;}}
+
+/* ═══════ NAV ═══════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;padding:0 40px;background:rgba(1,4,7,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--bord);}
+.n-logo{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:3px;color:#fff;}
+.n-logo b{color:var(--blue);}
+.n-links{display:flex;gap:24px;align-items:center;margin-left:auto;}
+.n-links a{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--grey);text-transform:uppercase;transition:.2s;}
+.n-links a:hover{color:#fff;}
+.n-cta{background:var(--blue)!important;color:#fff!important;padding:8px 20px!important;}
+.n-cta:hover{background:var(--blue2)!important;}
+.burger{display:none;background:none;border:none;color:#fff;font-size:22px;padding:8px;}
+
+/* ═══════ UTILITAIRES ═══════ */
+.sec{position:relative;z-index:1;padding:96px 40px;}
+.sec-alt{background:var(--ink2);}
+.wrap{max-width:1200px;margin:0 auto;}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:4px;color:var(--blue);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--blue);}
+h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,5vw,60px);font-weight:900;letter-spacing:1px;line-height:.95;text-transform:uppercase;color:#fff;margin-bottom:12px;}
+h2 b{color:var(--blue);}
+.lead{font-size:15px;color:var(--grey);max-width:560px;line-height:1.75;margin-bottom:52px;}
+.rv{opacity:0;transform:translateY(20px);transition:.6s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+/* Boutons — tous opérationnels */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:.2s;border:none;font-family:'Barlow',sans-serif;}
+.btn-p{background:var(--blue);color:#fff;}.btn-p:hover{background:var(--blue2);}
+.btn-o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22);}.btn-o:hover{border-color:#fff;}
+.btn-g{background:var(--green);color:#000;}.btn-g:hover{filter:brightness(.9);}
+.btn-gold{background:var(--gold);color:#000;}.btn-gold:hover{filter:brightness(.9);}
+.btn-ghost{background:transparent;color:var(--blue);border:1px solid var(--bbord);}.btn-ghost:hover{background:rgba(0,71,225,.08);}
+.btn-full{display:flex;width:100%;justify-content:center;margin-top:18px;}
+.sec-head{margin-bottom:52px;}
+
+/* ═══════ HERO ═══════ */
+#hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(.42) saturate(.75);}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(1,4,7,1)0%,rgba(1,4,7,.55)40%,rgba(0,25,90,.2)75%,rgba(1,4,7,.3)100%);}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 40px 88px;}
+.loc-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(0,71,225,.1);border:1px solid rgba(0,71,225,.38);padding:5px 16px;font-size:9px;letter-spacing:4px;color:var(--cyan);font-weight:700;text-transform:uppercase;margin-bottom:16px;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(1.5);}}
+.hero-inner h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(56px,10vw,124px);font-weight:900;letter-spacing:-2px;line-height:.9;color:#fff;text-transform:uppercase;margin-bottom:4px;}
+.hero-inner h1 b{color:var(--blue);}
+.h-tag{font-family:'Barlow Condensed',sans-serif;font-size:clamp(13px,2.2vw,22px);font-weight:300;letter-spacing:6px;color:rgba(255,255,255,.38);text-transform:uppercase;margin-bottom:20px;}
+.h-desc{font-size:clamp(14px,1.8vw,17px);color:rgba(190,210,235,.7);max-width:600px;line-height:1.78;margin-bottom:30px;}
+.h-desc strong{color:#fff;font-weight:600;}
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;}
+.h-kpis{display:flex;gap:32px;flex-wrap:wrap;}
+.kpi{border-left:2px solid var(--blue);padding-left:14px;}
+.kpi-n{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;color:#fff;line-height:1;}
+.kpi-l{font-size:9px;color:var(--grey);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+
+/* ═══════ TICKER ═══════ */
+.ticker{background:var(--blue);height:38px;overflow:hidden;display:flex;align-items:center;}
+.t-track{display:flex;animation:tick 32s linear infinite;width:max-content;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ti{padding:0 26px;font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.9);white-space:nowrap;text-transform:uppercase;}
+
+/* ═══════ DISCIPLINES — GRILLE ═══════ */
+.disc-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:3px;margin-bottom:40px;}
+.dg-item{position:relative;overflow:hidden;}
+.dg-item.span2{grid-row:span 2;}
+.dg-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.8);transition:.4s ease;}
+.dg-item:hover img{filter:brightness(.82) saturate(1.05);}
+.dg-badge{position:absolute;top:12px;left:12px;font-size:8px;font-weight:700;letter-spacing:2px;background:var(--blue);color:#fff;padding:4px 9px;text-transform:uppercase;}
+.dg-cap{position:absolute;bottom:0;left:0;right:0;padding:22px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88));}
+.dg-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;}
+.dg-sub{font-size:10px;color:rgba(195,215,235,.6);margin-top:2px;letter-spacing:.3px;}
+
+/* ═══════ DISCIPLINES — ACCORDÉON ═══════ */
+.disc-acc{display:flex;flex-direction:column;gap:2px;}
+.dcat{background:var(--card);border:1px solid var(--bord);}
+.dcat-h{padding:14px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;transition:.2s;}
+.dcat-h:hover{background:rgba(0,71,225,.04);}
+.dcat-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;}
+.dcat-count{font-size:9px;letter-spacing:2px;background:rgba(0,71,225,.14);border:1px solid var(--bbord);color:var(--blue);padding:2px 9px;margin-left:10px;}
+.dcat-arr{font-size:12px;color:var(--blue);}
+.dcat-body{display:none;padding:12px 20px;border-top:1px solid var(--bord);flex-wrap:wrap;gap:6px;}
+.dcat-body.open{display:flex;}
+.chip{font-size:10px;font-weight:600;padding:4px 11px;border:1px solid var(--bord);color:rgba(170,192,222,.7);transition:.2s;}
+.chip:hover{border-color:var(--bbord);color:#fff;}
+
+/* ═══════ AGENTS ═══════ */
+.ag-list{display:flex;flex-direction:column;gap:2px;}
+.ag{background:var(--card);border:1px solid var(--bord);padding:16px 24px;cursor:pointer;transition:.25s;position:relative;overflow:hidden;}
+.ag::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);transition:.25s;}
+.ag:hover::before,.ag.open::before{width:3px;}
+.ag:hover,.ag.open{background:rgba(0,71,225,.05);border-color:var(--bbord);}
+.ag-top{display:grid;grid-template-columns:48px 1fr 1fr auto;gap:16px;align-items:center;}
+.ag-num{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:rgba(255,255,255,.1);}
+.ag-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.ag-cat{font-size:8px;letter-spacing:2.5px;color:var(--blue);font-weight:700;text-transform:uppercase;}
+.ag-desc{font-size:12px;color:var(--grey);line-height:1.6;}
+.ag-tag{font-size:8px;letter-spacing:2px;border:1px solid var(--bbord);color:var(--blue);padding:4px 9px;text-transform:uppercase;white-space:nowrap;}
+.ag-demo{display:none;border-top:1px solid var(--bord);margin-top:12px;padding-top:12px;}
+.ag-demo.open{display:block;}
+.dm-prompt{font-size:11px;color:var(--grey);font-style:italic;margin-bottom:9px;}
+.dm-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.dm-t{font-size:9px;font-weight:600;padding:4px 10px;border:1px solid var(--bbord);background:rgba(0,71,225,.08);color:var(--cyan);cursor:pointer;transition:.2s;}
+.dm-t:hover{background:var(--blue);color:#fff;}
+.dm-row{display:flex;gap:6px;}
+.dm-inp{flex:1;padding:7px 12px;background:rgba(255,255,255,.04);border:1px solid var(--bord);color:#fff;font-size:12px;font-family:'Barlow',sans-serif;outline:none;transition:.2s;}
+.dm-inp:focus{border-color:var(--blue);}
+.dm-go{padding:7px 16px;background:var(--blue);border:none;color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;font-family:'Barlow',sans-serif;text-transform:uppercase;transition:.2s;}
+.dm-go:hover{background:var(--blue2);}
+.dm-reply{display:none;margin-top:10px;font-size:12px;color:rgba(175,200,232,.85);line-height:1.7;border-left:2px solid var(--blue);padding-left:12px;}
+.dm-note{font-size:9px;color:var(--grey2);margin-top:5px;font-style:italic;}
+
+/* ═══════ PARTENAIRES ═══════ */
+/* Disclaimeur unique, honnête */
+.partner-note{font-size:11px;color:var(--grey2);border:1px solid rgba(255,255,255,.06);padding:10px 16px;margin-bottom:28px;letter-spacing:.5px;}
+.partner-note b{color:var(--grey);}
+/* Logos réels — filtre blanc sur fond sombre */
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px;margin-bottom:2px;}
+.brand-item{background:var(--card);border:1px solid var(--bord);padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:.25s;text-decoration:none;}
+.brand-item:hover{border-color:var(--bbord);background:rgba(0,71,225,.05);}
+.brand-logo{height:36px;width:auto;max-width:120px;filter:brightness(0) invert(1);opacity:.75;transition:.2s;object-fit:contain;}
+.brand-item:hover .brand-logo{opacity:1;}
+.brand-name{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--grey);text-transform:uppercase;}
+.brand-tag{font-size:8px;letter-spacing:1px;color:var(--blue);border:1px solid var(--bbord);padding:2px 7px;text-transform:uppercase;}
+/* Locaux — initiales propres */
+.local-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px;margin-bottom:2px;}
+.local-item{background:var(--card);border:1px solid var(--bord);padding:20px 16px;text-align:center;transition:.25s;text-decoration:none;display:block;}
+.local-item:hover{border-color:var(--bbord);background:rgba(0,71,225,.05);}
+.local-init{width:52px;height:52px;margin:0 auto 10px;background:rgba(0,71,225,.12);border:1px solid var(--bbord);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--blue);letter-spacing:1px;}
+.local-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.local-loc{font-size:10px;color:var(--grey);line-height:1.3;}
+.local-tag{display:inline-block;margin-top:7px;font-size:8px;letter-spacing:1.5px;font-weight:700;padding:2px 8px;text-transform:uppercase;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.16);color:var(--cyan);}
+/* Institutions */
+.inst-row{display:flex;flex-wrap:wrap;gap:6px;}
+.inst{padding:5px 13px;border:1px solid rgba(0,71,225,.18);background:rgba(0,71,225,.04);font-size:10px;font-weight:700;letter-spacing:1px;color:var(--grey);text-transform:uppercase;}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--grey2);text-transform:uppercase;margin:32px 0 12px;}
+
+/* ═══════ TARIFS ═══════ */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:3px;}
+.pcard{background:var(--card);border:1px solid var(--bord);padding:26px 20px;position:relative;transition:.2s;}
+.pcard:hover{border-color:var(--bbord);}
+.pcard.feat{background:rgba(0,71,225,.08);border-color:var(--blue);}
+.pcard.feat::before{content:'RECOMMANDÉ';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:7px;font-weight:700;letter-spacing:3px;padding:4px 13px;text-transform:uppercase;white-space:nowrap;}
+.p-plan{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.p-who{font-size:10px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.p-desc{font-size:12px;color:rgba(170,195,228,.72);line-height:1.58;margin-bottom:14px;min-height:48px;}
+.p-price{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:900;line-height:1;}
+.p-per{font-size:11px;color:var(--grey);}
+.p-sep{height:1px;background:var(--bord);margin:14px 0;}
+.pf{font-size:11px;color:rgba(170,195,228,.8);padding:3px 0;display:flex;gap:6px;}
+.pf::before{content:'—';color:var(--blue);flex-shrink:0;font-weight:700;}
+.p-note{font-size:9px;color:var(--grey2);text-align:center;margin-top:6px;letter-spacing:.5px;}
+.p-warn{font-size:9px;color:var(--gold);background:rgba(232,184,0,.07);border:1px solid rgba(232,184,0,.18);padding:4px 9px;margin-top:6px;text-align:center;}
+.stripe-trust{margin-top:18px;font-size:10px;color:var(--grey2);text-align:center;letter-spacing:.5px;}
+
+#simulateur{border-top:1px solid var(--bord);}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-items:stretch;}
+.sim-card{background:var(--card);border:1px solid var(--bord);padding:24px;}
+.sim-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#fff;margin-bottom:4px;}
+.sim-sub{font-size:12px;color:var(--grey);line-height:1.62;margin-bottom:16px;}
+.sim-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sim-field label,.sim-item label{display:block;font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--grey);margin-bottom:5px;}
+.sim-field input,.sim-item input{width:100%;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid var(--bord);color:#fff;font-size:13px;font-family:'Barlow',sans-serif;outline:none;transition:.2s;}
+.sim-field input:focus,.sim-item input:focus{border-color:var(--blue);background:rgba(0,71,225,.04);}
+.sim-btn{width:100%;margin-top:14px;padding:12px;background:var(--blue);border:none;color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;}
+.sim-btn:hover{background:var(--blue2);}
+.sim-results{margin-top:16px;background:rgba(0,71,225,.07);border:1px solid var(--bbord);padding:18px;}
+.sim-big{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;color:#fff;line-height:1;}
+.sim-big b{color:var(--gold);}
+.sim-metrics{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:14px;}
+.sim-metric{background:rgba(0,0,0,.18);border:1px solid var(--bord);padding:10px 12px;}
+.sim-metric span{display:block;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);margin-bottom:4px;line-height:1.35;}
+.sim-metric strong{font-size:14px;color:#fff;font-weight:700;}
+.sim-warn{margin-top:14px;font-size:11px;line-height:1.62;color:var(--gold);background:rgba(232,184,0,.06);border:1px solid rgba(232,184,0,.18);padding:10px 12px;}
+.sim-list{display:flex;flex-direction:column;gap:8px;margin:12px 0;}
+.sim-item{display:grid;grid-template-columns:1.55fr .75fr .7fr 36px;gap:8px;align-items:end;}
+.sim-del{height:39px;background:rgba(255,255,255,.04);border:1px solid var(--bord);color:var(--grey);font-size:18px;line-height:1;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;padding:0;}
+.sim-del:hover{border-color:var(--blue);color:#fff;background:rgba(0,71,225,.1);}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr;}.sim-row{grid-template-columns:1fr;}.sim-item{grid-template-columns:1fr 1fr 1fr 34px;}}
+
+/* ═══════ CONTACT ═══════ */
+.contact-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;align-items:start;}
+.cf label{display:block;font-size:9px;font-weight:700;letter-spacing:3px;color:var(--grey);text-transform:uppercase;margin-bottom:7px;}
+.cf input,.cf textarea,.cf select{width:100%;padding:11px 14px;background:rgba(255,255,255,.04);border:1px solid var(--bord);color:#fff;font-size:13px;font-family:'Barlow',sans-serif;outline:none;transition:.2s;margin-bottom:14px;}
+.cf input:focus,.cf textarea:focus{border-color:var(--blue);background:rgba(0,71,225,.04);}
+.cf textarea{height:120px;resize:vertical;}
+.cf select option{background:#0a0f1e;}
+.cf .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cf .check{display:flex;align-items:flex-start;gap:9px;margin-bottom:14px;}
+.cf .check input[type=checkbox]{accent-color:var(--blue);margin-top:2px;flex-shrink:0;}
+.cf .check label{font-size:11px;color:var(--grey);line-height:1.55;margin-bottom:0;}
+.cf .check a{color:var(--blue);}
+.cf-btn{width:100%;padding:13px;background:var(--blue);border:none;color:#fff;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;font-family:'Barlow',sans-serif;}
+.cf-btn:hover{background:var(--blue2);}
+.cf-ok{display:none;margin-top:12px;padding:12px;border-left:3px solid var(--green);background:rgba(0,230,118,.06);font-size:13px;color:var(--green);}
+.c-info{display:flex;flex-direction:column;gap:2px;}
+.ci{background:var(--card);border:1px solid var(--bord);padding:16px 18px;}
+.ci-l{font-size:8px;letter-spacing:3px;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:5px;}
+.ci-v{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;}
+.ci-s{font-size:11px;color:var(--grey);}
+
+/* ═══════ LEGAL ═══════ */
+#mentions{background:#000;padding:72px 40px;}
+.legal{max-width:800px;margin:0 auto;font-size:13px;color:var(--grey);line-height:1.85;}
+.legal-ttl{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;letter-spacing:2px;color:#fff;text-transform:uppercase;margin-bottom:4px;}
+.legal-st{font-size:9px;letter-spacing:3px;color:var(--grey2);margin-bottom:28px;}
+.legal h3{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:1px;margin:24px 0 8px;text-transform:uppercase;border-left:3px solid var(--blue);padding-left:11px;}
+.legal p{margin-bottom:10px;}
+.legal a{color:var(--blue);}
+.legal strong{color:#fff;}
+.legal-warn{background:rgba(232,184,0,.06);border:1px solid rgba(232,184,0,.2);padding:10px 14px;margin:14px 0;font-size:12px;color:var(--gold);}
+
+/* ═══════ FOOTER ═══════ */
+footer{background:#000;border-top:1px solid var(--bord);padding:48px 40px 24px;}
+.fg{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;}
+.fg-brand-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:3px;color:#fff;margin-bottom:10px;}
+.fg-brand-name b{color:var(--blue);}
+.fg-desc{font-size:12px;color:var(--grey);line-height:1.68;margin-bottom:8px;}
+.fc h4{font-size:8px;letter-spacing:3px;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:13px;}
+.fc a{display:block;color:var(--grey);font-size:12px;padding:3px 0;transition:.2s;}
+.fc a:hover{color:#fff;}
+.f-bot{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--bord);padding-top:20px;}
+.f-copy{font-size:9px;color:#182030;letter-spacing:1px;}
+.f-copy a{color:var(--grey2);}
+
+/* ═══════ MOBILE ═══════ */
+@media(max-width:900px){
+  nav{padding:0 16px;}
+  .n-links{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(1,4,7,.97);flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--bord);}
+  .n-links.open{display:flex;}
+  .n-links a{padding:11px 18px;border-bottom:1px solid var(--bord);}
+  .n-cta{margin:8px 18px;}
+  .burger{display:block;}
+  .hero-inner,.sec{padding-left:16px;padding-right:16px;}
+  .sec{padding-top:68px;padding-bottom:68px;}
+  .disc-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .dg-item.span2{grid-row:auto;}
+  .dg-item{min-height:180px;}
+  .ag-top{grid-template-columns:1fr;gap:6px;}
+  .ag-num{font-size:18px;}
+  .ag-tag{display:none;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .cf .row2{grid-template-columns:1fr;}
+  .fg{grid-template-columns:1fr 1fr;}
+  .h-kpis{gap:16px;}
+  .brand-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+}
+</style>
+</head>
+<body>
+<div style="background:#0047e1;color:#fff;text-align:center;padding:8px 16px;font-size:11px;letter-spacing:.4px;line-height:1.4;position:relative;z-index:999">DÉMONSTRATION — les 25 agents fonctionnent avec des réponses simulées ; aucun paiement en ligne n’est ouvert.</div>
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-t">SPORTRAIN <b>ARGO</b></div>
+  <div class="ld-s">Chargement de la démonstration</div>
+  <div class="ld-b"><div class="ld-f"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="n-logo">SPORTRAIN <b>ARGO</b></div>
+  <div class="n-links" id="nm">
+    <a href="#disciplines">Disciplines</a>
+    <a href="#agents">Agents</a>
+    <a href="#partenaires">Réseau</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#simulateur">Simulateur</a>
+    <a href="#contact">Contact</a>
+    <a href="#mentions">Légal</a>
+    <a href="#contact" class="n-cta">Démarrer</a>
+  </div>
+  <button class="burger" onclick="document.getElementById('nm').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<!-- Photo : stade de sport professionnel, correspondance "infrastructure sport mondiale" -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1800&q=85" alt="Stade professionnel — SPORTRAIN ARGO" loading="eager"/>
+  </div>
+  <div class="hero-inner">
+    <div class="loc-tag"><div class="dot"></div>Les Mureaux · Yvelines (78) · France · 2026</div>
+    <h1>SPORTRAIN<br><b>ARGO</b></h1>
+    <p class="h-tag">Plateforme sportive — démonstration</p>
+    <p class="h-desc">La plateforme en construction qui veut <strong>protéger, optimiser et monétiser</strong> chaque acteur du sport mondial — de l'athlète amateur aux Jeux Olympiques. Version de démonstration : 25 agents en démo, 171 disciplines référencées, aucun partenariat signé.</p>
+    <div class="h-btns">
+      <a href="#contact" class="btn btn-p">Rejoindre SPORTRAIN ARGO</a>
+      <a href="#agents" class="btn btn-o">Voir les 25 agents en démo</a>
+    </div>
+    <div class="h-kpis">
+      <div class="kpi"><div class="kpi-n">171</div><div class="kpi-l">Disciplines listées</div></div>
+      <div class="kpi"><div class="kpi-n">25</div><div class="kpi-l">Agents en démo</div></div>
+      <div class="kpi"><div class="kpi-n">3</div><div class="kpi-l">Offres préparées</div></div>
+      <div class="kpi"><div class="kpi-n">0</div><div class="kpi-l">Partenariat signé</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="t-track" id="ticker"></div></div>
+
+<!-- ═══ DISCIPLINES ═══ -->
+<section class="sec sec-alt" id="disciplines">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="eyebrow">Couverture mondiale</div>
+      <h2>Toutes les <b>Disciplines</b></h2>
+      <p class="lead">Football, Tennis, F1, MMA, Golf, E-sport, Athlétisme, Natation, Rugby, Ski, Boxe, Basketball et 150+ autres disciplines référencées dans la base de démonstration.</p>
+    </div>
+    <!-- Grille photos : chaque image correspond exactement à sa discipline -->
+    <div class="disc-grid rv" id="disc-grid"></div>
+    <!-- Accordéon catégories -->
+    <div class="disc-acc rv" id="disc-acc"></div>
+  </div>
+</section>
+
+<!-- ═══ AGENTS ═══ -->
+<section class="sec" id="agents">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="eyebrow">Démonstration — agents simulés</div>
+      <h2>25 Agents <b>en démo</b></h2>
+      <p class="lead">Chaque fiche présente un rôle, une entrée et une sortie. Cliquez pour lancer un exemple : les réponses sont simulées, aucune IA n’est connectée.</p>
+    </div>
+    <div class="ag-list rv" id="ag-list"></div>
+  </div>
+</section>
+
+<!-- ═══ RÉSEAU ═══ -->
+<section class="sec sec-alt" id="partenaires">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="eyebrow">Réseau & référentiels</div>
+      <h2>Un réseau <b>à construire</b></h2>
+      <p class="lead">Fondé aux Mureaux (Yvelines, 78). Aucun partenariat sportif, institutionnel ou commercial n’est signé à ce jour.</p>
+    </div>
+    <div class="partner-note rv"><b>Transparence :</b> aucun nom de club, de marque ou d’institution n’est présenté comme partenaire sans convention écrite signée.</div>
+    <div class="sec-label rv">Référentiels sportifs publics à intégrer — non connectés</div>
+    <div class="inst-row rv" id="inst-row"></div>
+  </div>
+</section>
+
+<!-- ═══ TARIFS ═══ -->
+<section class="sec" id="tarifs">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="eyebrow">Offres</div>
+      <h2>Tarifs <b>SPORTRAIN ARGO</b></h2>
+      <p class="lead">Offres prévues pour les athlètes, clubs et institutions. Le paiement en ligne n’est pas encore ouvert : écrivez-nous pour un accès pilote.</p>
+    </div>
+    <div class="price-grid rv" id="price-grid"></div>
+    <p class="stripe-trust rv">Démonstration gratuite · Aucun paiement en ligne ouvert · Réponse sous 24 h ouvrées</p>
+  </div>
+</section>
+
+<!-- ═══ SIMULATEUR DE PROBABILITÉS ═══ -->
+<section class="sec" id="simulateur">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="eyebrow">Outil de transparence</div>
+      <h2>Simulateur de <b>probabilités</b></h2>
+      <p class="lead">Aucun match n'est sélectionné par SPORTRAIN. Saisis une cote cible, une mise et un nombre de sélections : l'outil affiche la probabilité implicite, le retour potentiel et la cote moyenne nécessaire. Aucun résultat n'est garanti.</p>
+    </div>
+
+    <div class="sim-grid rv">
+      <div class="sim-card">
+        <div class="sim-title">Paramètres du combiné</div>
+        <p class="sim-sub">Exemple : une cote de 200 sur 12 sélections correspond à 0,50 % de probabilité implicite, avant la marge du bookmaker.</p>
+        <div class="sim-row">
+          <div class="sim-field">
+            <label for="simCote">Cote totale visée</label>
+            <input id="simCote" type="number" min="1.01" step="0.01" value="200" inputmode="decimal" oninput="calculerSim()"/>
+          </div>
+          <div class="sim-field">
+            <label for="simMise">Mise (€)</label>
+            <input id="simMise" type="number" min="0" step="0.01" value="1" inputmode="decimal" oninput="calculerSim()"/>
+          </div>
+        </div>
+        <div class="sim-row">
+          <div class="sim-field">
+            <label for="simNb">Nombre de sélections</label>
+            <input id="simNb" type="number" min="1" max="30" step="1" value="12" inputmode="numeric" oninput="calculerSim()"/>
+          </div>
+          <div class="sim-field">
+            <label>Modèle</label>
+            <input value="Probabilité implicite" disabled="disabled" aria-label="Modèle de calcul"/>
+          </div>
+        </div>
+        <button class="sim-btn" type="button" onclick="calculerSim()">Calculer la probabilité</button>
+        <div class="sim-warn"><b>Rappel :</b> une cote n'est pas une certitude. Les paris sportifs comportent un risque de perte.</div>
+      </div>
+
+      <div class="sim-card">
+        <div class="sim-title">Lecture du risque</div>
+        <div class="sim-results" aria-live="polite">
+          <div class="sim-big"><span id="simProb">0,50</span> <b>%</b></div>
+          <div class="sim-sub" style="margin-bottom:0">probabilité implicite de la cote totale</div>
+          <div class="sim-metrics">
+            <div class="sim-metric"><span>Retour potentiel</span><strong id="simGain">200,00 €</strong></div>
+            <div class="sim-metric"><span>Gain net si gagné</span><strong id="simNet">199,00 €</strong></div>
+            <div class="sim-metric"><span>Cote moyenne requise</span><strong id="simMoy">1,555</strong></div>
+            <div class="sim-metric"><span>Sélections</span><strong id="simNbOut">12</strong></div>
+            <div class="sim-metric"><span>Combinaisons 1N2</span><strong id="simComb">531 441</strong></div>
+            <div class="sim-metric"><span>Probabilité moyenne par sélection</span><strong id="simMoyProb">64,3 %</strong></div>
+          </div>
+          <div class="sim-warn" id="simNote">La marge du bookmaker n'est pas retirée : la probabilité réelle est encore plus faible.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-card rv" style="margin-top:3px">
+      <div class="sim-title">Vérifier tes propres cotes</div>
+      <p class="sim-sub">Ajoute les matchs et les cotes que tu vois sur ParionsSport. Le calculateur multiplie les cotes et affiche la cote combinée. Il ne recommande aucun choix et ne cherche aucun match à ta place.</p>
+      <div id="simRows" class="sim-list"></div>
+      <button class="sim-del" type="button" style="width:auto;padding:0 16px;letter-spacing:1px;font-size:10px;font-weight:700;text-transform:uppercase;" onclick="ajouterLigneSim()">+ Ajouter un match</button>
+      <div class="sim-results" style="margin-top:14px">
+        <div class="sim-big" style="font-size:36px"><span id="simTot">—</span></div>
+        <div class="sim-sub" style="margin-bottom:0">cote combinée des lignes renseignées</div>
+        <div class="sim-metrics">
+          <div class="sim-metric"><span>Probabilité implicite</span><strong id="simTotProb">—</strong></div>
+          <div class="sim-metric"><span>Écart avec la cote cible</span><strong id="simEcart">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="eyebrow">Nous rejoindre</div>
+      <h2>Contactez <b>SPORTRAIN ARGO</b></h2>
+      <p class="lead">Athlète, club, fédération, sponsor ou investisseur. Réponse sous 24 h ouvrées.</p>
+    </div>
+    <div class="contact-wrap rv">
+      <form class="cf" id="cf" onsubmit="sendForm(event)" novalidate>
+        <input type="hidden" name="_subject" value="Contact SPORTRAIN ARGO"/>
+        <div class="row2">
+          <div>
+            <label>Prénom & Nom *</label>
+            <input type="text" name="nom" placeholder="Votre nom complet" required/>
+          </div>
+          <div>
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="email@domaine.com" required/>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Téléphone</label>
+            <input type="tel" name="tel" placeholder="+33 6 XX XX XX XX"/>
+          </div>
+          <div>
+            <label>Profil</label>
+            <select name="profil">
+              <option>Athlète / Sportif</option><option>Club / Académie</option>
+              <option>Fédération</option><option>Agent sportif</option>
+              <option>Sponsor / Marque</option><option>Investisseur</option>
+              <option>Média / Journaliste</option><option>Institution</option><option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>Sport / Discipline</label>
+          <input type="text" name="sport" placeholder="Football, Tennis, MMA, E-sport, F1, Biographies..."/>
+        </div>
+        <div>
+          <label>Message *</label>
+          <textarea name="message" placeholder="Votre projet, besoin ou question..." required></textarea>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="rgpd" required/>
+          <label for="rgpd">J'accepte le traitement de mes données par SPORTRAIN ARGO (Setprom Cry6 XGRID, Les Mureaux 78130) conformément à la <a href="#mentions">politique RGPD</a>.</label>
+        </div>
+        <button type="submit" class="cf-btn" id="cf-btn">Envoyer — sportrainargoai@gmail.com</button>
+        <div class="cf-ok" id="cf-ok">Votre messagerie s’ouvre avec le message prérempli. Envoyez-le à sportrainargoai@gmail.com.</div>
+      </form>
+      <div class="c-info">
+        <div class="ci"><div class="ci-l">Email</div><div class="ci-v"><a href="mailto:sportrainargoai@gmail.com" style="color:#fff">sportrainargoai@gmail.com</a></div><div class="ci-s">Réponse sous 24 h ouvrées</div></div>
+        <div class="ci"><div class="ci-l">Siège social</div><div class="ci-v">Les Mureaux — Yvelines (78)</div><div class="ci-s">Île-de-France, France</div></div>
+        <div class="ci"><div class="ci-l">Entité juridique</div><div class="ci-v">Setprom Cry6 XGRID</div><div class="ci-s">Micro-entrepreneur · Les Mureaux 78130</div></div>
+        <div class="ci"><div class="ci-l">Périmètre</div><div class="ci-v">Yvelines · France · International</div><div class="ci-s">171 disciplines listées · démonstration</div></div>
+        <div class="ci" style="background:rgba(0,71,225,.07);border-color:var(--bbord)">
+          <div class="ci-l">Paiement sécurisé</div>
+          <div class="ci-v" style="color:var(--blue)">Stripe · SSL · PCI-DSS</div>
+          <div class="ci-s">EUR · Apple Pay · Google Pay</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MENTIONS LÉGALES ═══ -->
+<section id="mentions">
+  <div class="legal">
+    <div class="legal-ttl">Mentions Légales & RGPD</div>
+    <div class="legal-st">SPORTRAIN ARGO · SETPROM CRY6 XGRID · LES MUREAUX 78130 · AVRIL 2026</div>
+    <h3>1. Éditeur</h3>
+    <p><strong>SPORTRAIN ARGO</strong> est édité par <strong>Setprom Cry6 XGRID</strong>, micro-entreprise, siège : <strong>Les Mureaux, 78130, Yvelines, France</strong>. Responsable de publication : <strong>Endene Moudoumboujoss Venceslas David Olivier</strong>. Contact : <a href="mailto:sportrainargoai@gmail.com">sportrainargoai@gmail.com</a></p>
+    <h3>2. Hébergement</h3>
+    <p>Site hébergé par <strong>Netlify, Inc.</strong>, 44 Montgomery Street, Suite 300, San Francisco, CA 94104, USA. <a href="https://www.netlify.com" target="_blank" rel="noopener">www.netlify.com</a></p>
+    <h3>3. Propriété intellectuelle</h3>
+    <p>L'ensemble du contenu (textes, architecture, marque <strong>SPORTRAIN ARGO</strong>, concept des <strong>Agents Argo IA</strong>) appartient à Setprom Cry6 XGRID. Reproduction non autorisée interdite.</p>
+    <div class="legal-warn">Aucune marque, aucun club et aucune institution n’est présenté comme partenaire. Les référentiels sportifs publics cités le sont à titre documentaire et n’impliquent aucune affiliation.</div>
+    <h3>4. Données personnelles — RGPD</h3>
+    <p>Conformément au <strong>RGPD UE 2016/679</strong>, vous disposez des droits d'accès, rectification, effacement, portabilité et opposition. Données transmises via Formspree (RGPD conforme) à <a href="mailto:sportrainargoai@gmail.com">sportrainargoai@gmail.com</a>. Aucune donnée vendue à des tiers. Réponse sous 30 jours.</p>
+    <h3>5. Paiements</h3>
+    <p>Paiements traités par <strong>Stripe, Inc.</strong> (PCI-DSS niveau 1). SPORTRAIN ARGO ne stocke aucune donnée bancaire. Remboursement : 14 jours sans justification. Devise : EUR.</p>
+    <h3>6. Limitation de responsabilité</h3>
+    <p>Les analyses des Agents Argo sont des <strong>outils d'aide à la décision</strong>. Elles ne constituent pas des conseils juridiques, médicaux ou financiers certifiés. Pour toute décision contractuelle importante, consultez un professionnel qualifié.</p>
+    <h3>7. Simulateur de probabilités</h3>
+    <p>Le simulateur de SPORTRAIN ARGO est un outil de calcul arithmétique. Il n'émet aucun pronostic, ne recommande aucun pari et ne garantit aucun gain. Les paris sportifs comportent un risque de perte.</p>
+    <h3>8. Droit applicable</h3>
+    <p>Droit français. Tribunaux compétents : Versailles (Yvelines, 78).</p>
+    <p style="margin-top:24px;color:#182030;font-size:9px;letter-spacing:1px;">© 2026 SPORTRAIN ARGO — SETPROM CRY6 XGRID — LES MUREAUX 78130 YVELINES — Mise à jour Avril 2026</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="fg-brand-name">SPORTRAIN <b>ARGO</b></div>
+      <p class="fg-desc">Plateforme sportive en démonstration. Fondée aux Mureaux, Yvelines (78). 25 agents en démo. 171 disciplines listées.</p>
+      <p style="font-size:10px;color:#1a2535">sportrainargoai@gmail.com</p>
+    </div>
+    <div class="fc"><h4>Plateforme</h4>
+      <a href="#disciplines">Disciplines</a><a href="#agents">25 agents en démo</a>
+      <a href="#partenaires">Partenaires</a><a href="#tarifs">Tarifs</a><a href="#simulateur">Simulateur</a><a href="#contact">Contact</a>
+    </div>
+    <div class="fc"><h4>Sports</h4>
+      <a href="#disciplines">Football · Rugby · Basket</a><a href="#disciplines">Tennis · Golf · F1</a>
+      <a href="#disciplines">MMA · Boxe · Judo</a><a href="#disciplines">E-sport · Gaming</a>
+      <a href="#disciplines">Biographies · Films IA</a>
+    </div>
+    <div class="fc"><h4>Légal</h4>
+      <a href="#mentions">Mentions légales</a><a href="#mentions">Politique RGPD</a>
+      <a href="#mentions">Cookies</a><a href="#mentions">CGU</a>
+      <a href="mailto:sportrainargoai@gmail.com">Contact légal</a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <div class="f-copy">© 2026 SPORTRAIN ARGO — SETPROM CRY6 XGRID — LES MUREAUX 78130 YVELINES</div>
+    <div class="f-copy"><a href="#mentions">Mentions légales</a> · <a href="#mentions">RGPD</a> · <a href="#mentions">Cookies</a></div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT — CONFIGURATION & DONNÉES & RENDU
+     ═══════════════════════════════════════════════ -->
+<script>
+"use strict";
+/* ─── CONFIGURATION (À COMPLÉTER) ────────── */
+const CFG = {
+  EMAIL:        'sportrainargoai@gmail.com',
+  FORMSPREE:    '',
+  STRIPE_PRO:   null, // 'https://buy.stripe.com/xxxxxx'
+  STRIPE_ELITE: null, // 'https://buy.stripe.com/xxxxxx'
+  STRIPE_CLUB:  null, // 'https://buy.stripe.com/xxxxxx'
+};
+
+/* ─── TICKER ─────────────────────────────── */
+const TICKER = ['FOOTBALL','TENNIS','FORMULE 1','MMA','GOLF','BASKETBALL','RUGBY','NATATION','ATHLÉTISME','E-SPORT','SKI ALPIN','BOXE','HANDBALL','VOLLEYBALL','JUDO','CYCLISME','SURF','TRIATHLON','ÉQUITATION','BIOGRAPHIES','TRANSFERTS','DROITS TV','DÉMONSTRATION','LES MUREAUX','25 AGENTS EN DÉMO'];
+
+/* ─── DISCIPLINES PHOTOS ─────────────────────
+   Chaque photo correspond exactement à sa discipline.
+   Sources : Unsplash (libre de droits commerciaux).       */
+const DISC_PHOTOS = [
+  // Grande photo centrale — Football / Stade
+  {url:'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700&q=80',alt:'Stade de football professionnel',name:'Football',sub:'Transferts · Contrats · Académies · FIFA',badge:'N°1 Mondial',big:true},
+  // Tennis — joueur sur court en compétition
+  {url:'https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?w=500&q=80',alt:'Match de tennis en compétition',name:'Tennis',sub:'ATP · WTA · Grand Chelem',badge:'Raquette'},
+  // Athlétisme — piste de course, sprint
+  {url:'https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=500&q=80',alt:'Athlète sur piste de course, sprint',name:'Athlétisme',sub:'Sprint · Marathon · IAAF',badge:'Performance'},
+  // Boxing / MMA — gants de boxe, ring
+  {url:'https://images.unsplash.com/photo-1544117519-31a4b719223d?w=500&q=80',alt:'Gants de boxe professionnels',name:'Boxe & MMA',sub:'UFC · Contrats combats · Purses',badge:'Combat'},
+  // Basketball — terrain NBA
+  {url:'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&q=80',alt:'Match de basketball professionnel',name:'Basketball',sub:'NBA · FIBA · Transferts',badge:'NBA'},
+  // Formule 1 — voiture sur circuit
+  {url:'https://images.unsplash.com/photo-1533560696583-dbe57c09e5d3?w=500&q=80',alt:'Voiture de Formule 1 sur circuit',name:'Formule 1',sub:'FIA · Pilotes · Écuries · Droits TV',badge:'Mécanique'},
+];
+
+/* ─── CATÉGORIES SPORT ───────────────────── */
+const DISC_CATS = [
+  {n:'Sports Collectifs',s:['Football','Rugby XV','Rugby 7','Basketball','Handball','Volleyball','Beach Soccer','Futsal','Hockey sur glace','Water Polo','Baseball','American Football','Cricket','Lacrosse','Netball']},
+  {n:'Sports de Combat',s:['Boxe','Kickboxing','Muay Thai','MMA','Judo','Karaté','Taekwondo','Lutte','Jiu-Jitsu brésilien','Sambo','Savate','Capoeira','Krav Maga','K-1','Sumo','Grappling','Wushu']},
+  {n:'Athlétisme & Course',s:['Sprint 100m/200m','400m/800m','1500m/5000m','Marathon','Trail/Ultra','Haies','Steeple','Décathlon','Heptathlon','Saut en hauteur','Saut à la perche','Lancer du disque','Marche athlétique','Parkour']},
+  {n:'Sports Nautiques',s:['Natation','Plongeon','Open Water','Triathlon','Aviron','Canoë-Kayak','Voile','Surf','Windsurf','Kitesurfing','Wakeboard','Freediving','Dragon Boat','SUP','Rafting']},
+  {n:"Sports d'Hiver",s:['Ski alpin','Ski de fond','Snowboard','Biathlon','Patinage artistique','Patinage vitesse','Luge','Bobsleigh','Skeleton','Curling','Short track','Saut à ski','Ski freestyle']},
+  {n:'Sports Mécaniques',s:['Formule 1','Formula E','MotoGP','NASCAR','Rallye WRC','Rallye Dakar','IndyCar','Karting','Drift','Motocross','Supercross','Superbike','Endurance Le Mans']},
+  {n:'Raquette & Précision',s:['Tennis','Padel','Squash','Badminton','Tennis de table','Golf','Pickleball','Pétanque','Bowling','Billard','Snooker','Tir à l\'arc','Fléchettes']},
+  {n:'Gym & Arts du Corps',s:['Gymnastique artistique','Gymnastique rythmique','Trampoline','Cheerleading','Danse sportive','Breakdance','Calisthenics','Street Workout','Yoga compétition']},
+  {n:'Sports Équestres',s:['Dressage','Saut d\'obstacles','Cross-country','Endurance équestre','Polo','Courses hippiques','Voltige équestre','Rodéo','Horse Ball']},
+  {n:'Sports Extrêmes',s:['Escalade vitesse','Boulder','Parachutisme','BASE Jump','Wingsuit','Parapente','Skateboard','BMX','Mountain Bike','Downhill','Parkour/Freerun','Kitesurf']},
+  {n:'E-Sport & Gaming Pro',s:['FIFA/EA FC','League of Legends','Counter-Strike 2','Dota 2','Valorant','Fortnite','Call of Duty','NBA 2K','F1 Game','Gran Turismo','Rocket League','StarCraft II','PUBG','Apex Legends']},
+  {n:'Culture & Médias Sport',s:['Films sportifs IA','Documentaires de légendes','Biographies IA multilingues','Livres sportifs','Podcasts sport','Art sportif NFT','Memorabilia numérique','Archives historiques IA']},
+  {n:'Finance & Transactions',s:['Achat/vente de clubs','Transferts de joueurs','Droits TV','Sponsoring contrats','IPO clubs sportifs','Private equity sport','NFT sportifs','Tokens athlètes','Valorisation stades']},
+  {n:'Sports Adaptés & Paralympiques',s:['Jeux Paralympiques','Fauteuil roulant basket','Rugby fauteuil','Natation handisport','Athlétisme handisport','Ski handisport','Cécifoot','Goalball','Sports sourds']},
+];
+
+/* ─── 25 AGENTS ARGO ──────────────────────── */
+const AGENTS = [
+  {n:'Argo Transfer',cat:'TRANSACTIONS',desc:'Négocie et sécurise les transferts de joueurs, achats et ventes de clubs. Entrée : profil joueur + marché cible. Sortie : estimation valeur, contrat préliminaire, shortlist clubs.',
+    demo:'Indiquez le sport et le profil du joueur à transférer.',
+    tags:['Football Ligue 1','Tennis ATP','MMA UFC','Valoriser un club'],
+    rep:['Transfert analysé. Valeur estimée : 350K–900K€ selon marché actuel. 3 clubs intéressés identifiés. Clause libératoire recommandée : 2,5M€. Contrat préliminaire disponible sur validation.','Valorisation club effectuée. Fourchette : 1,2M–3,8M€. 5 investisseurs potentiels identifiés. Due diligence : 14 points à valider. Mise en relation sous votre accord.']},
+  {n:'Argo Career',cat:'CARRIÈRE',desc:'Construit la roadmap carrière sur 20 ans, de la détection à la reconversion. Entrée : sport, âge, niveau actuel. Sortie : plan d\'étapes, recommandations, alertes opportunités.',
+    demo:'Votre sport, âge et niveau actuel ?',
+    tags:['Footballeur 18 ans','Tennisman 25 ans','Reconversion post-sport'],
+    rep:['Roadmap 20 ans générée. Phase 1 (1-3 ans) : consolidation technique. Phase 2 (4-8 ans) : transfert club pro. Phase 3 (9-15 ans) : peak + sponsors. Phase 4 : reconversion certifiée Argo.']},
+  {n:'Argo MedSport',cat:'SANTÉ',desc:'Analyse la charge d\'entraînement, prévient les blessures et optimise la récupération. Entrée : volume entraînement, discipline. Sortie : rapport biomédical, protocole nutrition, planning récupération.',
+    demo:'Décrivez votre volume hebdomadaire et votre discipline.',
+    tags:['Analyse charge','Protocole récupération','Programme nutrition'],
+    rep:['Charge analysée. Risque blessure mollet : modéré. Réduction 15% recommandée semaines 2-3. Nutrition : +12% protéines post-effort. Programme récupération active : 2 sessions/semaine.']},
+  {n:'Argo Legal Shield',cat:'LÉGAL',desc:'Analyse les contrats sportifs et identifie les clauses abusives. Entrée : contrat ou clauses. Sortie : rapport juridique, clauses signalées, version corrigée proposée.',
+    demo:'Décrivez les clauses à analyser.',
+    tags:['Analyser contrat agent','Clause libératoire','Contrat sponsoring'],
+    rep:['Contrat analysé. 2 clauses problématiques : cession image (art.7) trop large, délai paiement (art.12) non conforme FIFPRO. Version corrigée proposée. Validation par avocat recommandée.']},
+  {n:'Argo Wealth',cat:'FINANCE',desc:'Construit le plan patrimoine sur 20 ans. Entrée : revenus, pays de résidence, objectifs. Sortie : plan investissement, optimisation fiscale, projection retraite.',
+    demo:'Revenus annuels et pays de résidence ?',
+    tags:['Plan retraite','Optimisation fiscale','Investissements'],
+    rep:['Plan patrimoine 20 ans : épargne recommandée 25% nets. Répartition : 40% immobilier, 35% ETF/SCPI, 25% liquidités. Projection capital retraite (35 ans) : 850K–1,4M€. Consultation conseiller agréé recommandée.']},
+  {n:'Argo Media',cat:'MÉDIAS',desc:'Stratégie médias, personal branding et droits TV. Entrée : profil, discipline, audience. Sortie : plan réseaux, stratégie droits, calendrier contenu.',
+    demo:'Discipline et notoriété actuelle ?',
+    tags:['Stratégie réseaux','Droits TV','Personal branding'],
+    rep:['Stratégie 6 mois : Instagram 4 posts/semaine, YouTube 2 vidéos/mois, TikTok clips training. Potentiel sponsoring : 5–25K€/an. Droits image à sécuriser avant premier contrat sponsor.']},
+  {n:'Argo E-Sport',cat:'E-SPORT',desc:'Gère les carrières gaming pro. Entrée : jeu, rang, palmarès. Sortie : analyse contrat équipe, sponsors compatibles, plan carrière gaming.',
+    demo:'Votre jeu principal et votre rang actuel ?',
+    tags:['Contrat équipe gaming','Sponsoring gaming','Transition pro'],
+    rep:['Profil e-sport analysé. Potentiel recrutement Tier 2 identifié. 3 sponsors gaming compatibles. Revenu annuel équipe estimé : 18–36K€. Clause streaming à négocier séparément.']},
+  {n:'Argo Cinema',cat:'CULTURE',desc:'Développe films et documentaires sportifs. Entrée : sujet ou athlète. Sortie : concept documentaire, plan production, circuits distribution.',
+    demo:'Quel athlète ou moment sportif raconter ?',
+    tags:['Documentaire athlète','Film fiction sport','Archives légende'],
+    rep:['Concept documentaire : 52 min, 3 actes, archives à sourcer, tournage 8 jours estimés. Distribution cible : Canal Sport, DAZN, Prime. Budget production : 80–180K€.']},
+  {n:'Argo Biography',cat:'CULTURE',desc:'Rédige biographies de légendes sportives. Entrée : nom de l\'athlète. Sortie : plan biographique, circuits de vente, NFT édition.',
+    demo:'Nommez une légende sportive.',
+    tags:['Biographie footballeur','Biographie boxeur','Collection légendes'],
+    rep:['Plan biographie : 14 chapitres, 280 pages, 9 langues. Circuits : Amazon, FNAC, Kindle, librairies sport. NFT édition 500 exemplaires possible. Droits à négocier avec ayants droit.']},
+  {n:'Argo Club Director',cat:'INSTITUTION',desc:'Optimise la gestion complète d\'un club. Entrée : effectif, budget, infrastructure. Sortie : analyse financière, recommandations recrutement, valorisation.',
+    demo:'Sport, nombre de joueurs et budget annuel ?',
+    tags:['Valoriser mon club','Optimiser budget','Plan recrutement'],
+    rep:['Club analysé. Ratio masse salariale/budget : 68% (seuil recommandé : 60%). Recommandations : 2 profils à recruter, 1 non-renouvellement. Valorisation : 450K–850K€.']},
+  {n:'Argo Scout World',cat:'RECRUTEMENT',desc:'Scouting de talents — démonstration. Entrée : profil recherché, budget, discipline. Sortie : shortlist simulée de 5 à 10 profils.',
+    demo:'Décrivez le profil exact recherché.',
+    tags:['Scout attaquant football','Scout joueur e-sport','Talent jeune académie'],
+    rep:['Exemple simulé : 7 profils correspondants. Top prospect : 23 ans, Ligue 2, valeur indicative 120K€, contrat fin juin. 4 profils académie libres. Aucune mise en relation réelle sans validation.']},
+  {n:'Argo Certification',cat:'FORMATION',desc:'Délivre certifications NFT blockchain pour agents, managers, coachs, arbitres. Entrée : profil, expérience. Sortie : parcours formation, certification, NFT.',
+    demo:'Quelle certification souhaitez-vous obtenir ?',
+    tags:['Certif Agent sportif','Certif Coach','Certif Médecin sport'],
+    rep:['Parcours Agent sportif : 40h en ligne, 3 modules (contrats, transferts, RGPD sport), examen final. NFT délivré sur validation. Reconnaissance Argo (démonstration). Durée : 6–8 semaines.']},
+  {n:'Argo Logistics',cat:'OPÉRATIONS',desc:'Organise la logistique complète des déplacements d\'équipes. Entrée : destination, effectif, dates. Sortie : plan transport, hébergements, accréditations, budget.',
+    demo:'Destination, nombre de personnes et dates ?',
+    tags:['Déplacement compétition','Visa sportif','Camp d\'entraînement'],
+    rep:['Logistique planifiée : vols groupés optimisés, hôtels sport-friendly, accréditations déposées. Budget estimé : 8 500–14 000€ pour 20 personnes / 5 jours. Marge sécurité 15% recommandée.']},
+  {n:'Argo Integrity',cat:'SÉCURITÉ',desc:'Détecte les anomalies dans les résultats et les paris. Entrée : match ID ou cotes suspectes. Sortie : rapport anomalie, niveau de risque, signalement si nécessaire.',
+    demo:'Match suspect ou cotes anormales à analyser ?',
+    tags:['Cotes suspectes','Signaler match','Vérifier intégrité'],
+    rep:['Anomalie détectée : variation de cotes >40% en 2h. Niveau de risque : modéré. Rapport préparé pour transmission à l\'autorité compétente (ANJ). Aucune action sans votre validation.']},
+  {n:'Argo Sponsor',cat:'MARKETING',desc:'Matche athlètes et sponsors. Entrée : profil athlète, valeurs, audience. Sortie : shortlist sponsors compatibles, conditions estimées, plan approche.',
+    demo:'Profil et valeurs pour trouver vos sponsors ?',
+    tags:['Sponsor équipement','Sponsor alimentaire','Sponsor tech'],
+    rep:['Matching effectué. 4 sponsors compatibles : 2 équipement sport, 1 nutrition, 1 tech wearable. Budget sponsoring estimé : 8–35K€/an selon audience. Deck de présentation à préparer.']},
+  {n:'Argo Motorsport',cat:'MÉCANIQUE',desc:'Gère les contrats et carrières dans les sports mécaniques. Entrée : discipline, palmarès. Sortie : analyse contrat pilote, sponsoring écurie, droits TV.',
+    demo:'Discipline mécanique et palmarès ?',
+    tags:['Contrat pilote F1','Sponsoring écurie','Rallye WRC'],
+    rep:['Profil pilote F3 → F2 possible selon résultats. Budget requis : 350K–800K€/saison. Sponsors techniques compatibles identifiés. Progression Tier 1 : 3–5 ans estimés.']},
+  {n:'Argo Combat',cat:'COMBAT',desc:'Négocie contrats de combats et purses. Entrée : discipline, palmarès, classement. Sortie : analyse purse, matchmaking optimal, droits TV.',
+    demo:'Discipline de combat et classement actuel ?',
+    tags:['Purse MMA','Contrat boxe','Droits diffusion combat'],
+    rep:['Purse estimé niveau actuel : 8–25K€/combat. Matchmaking optimal identifié. Droits TV négociables si audience >5K. Contrat promoteur type : 12 points à réviser.']},
+  {n:'Argo Paralympic',cat:'INCLUSIF',desc:'Accompagne athlètes handisport et équipes paralympiques. Entrée : discipline adaptée, classification IPC. Sortie : connexion fédérations, sponsors dédiés, logistique adaptée.',
+    demo:'Discipline handisport et classification ?',
+    tags:['Jeux Paralympiques','Sponsor handisport','Qualification para'],
+    rep:['Fédération nationale compétente identifiée. 3 sponsors handisport compatibles. Chemin de qualification JO Para : 24 mois, étapes définies. Logistique accessible vérifiée.']},
+  {n:'Argo Gaming Legal',cat:'DIVERTISSEMENT',desc:'Infrastructure IA pour paris sportifs légaux B2B. Entrée : type d\'opérateur, pays. Sortie : conformité réglementaire, API pronostics certifiés.',
+    demo:'Opérateur licencié — pays et besoin ?',
+    tags:['API pronostics','Conformité ANJ','Fantasy sports B2B'],
+    rep:['Configuration conformité identifiée : ANJ (France), MGA (Europe). API pronostics calibrée. Module anti-addiction RGPD inclus. Note : service exclusivement B2B pour opérateurs agréés.']},
+  {n:'Argo Performance',cat:'ANALYTICS',desc:'Analyse les données de performance sportive. Entrée : GPS, biométrie ou vidéo. Sortie : rapport performance, recommandations entraînement, comparaison élite.',
+    demo:'Type de données disponibles (GPS, biométrie, vidéo) ?',
+    tags:['Analyse GPS','VO2max test','Stats match vidéo'],
+    rep:['Données analysées. VO2max estimé : 58 ml/kg/min. Charge semaine : élevée (+12% baseline). Recommandation : 1 jour récupération active ajouté. Progression estimée : +8% sur 3 mois.']},
+  {n:'Argo Federation',cat:'INSTITUTION',desc:'Interface avec les fédérations sportives. Entrée : fédération cible, besoin. Sortie : procédures affiliation, conformité réglementaire, contacts.',
+    demo:'Quelle fédération et quel besoin d\'affiliation ?',
+    tags:['Affiliation FIFA','Conformité WADA','Registre athlète'],
+    rep:['Procédure identifiée. Documents requis : statuts, liste dirigeants, attestation domiciliation. Délai : 6–12 semaines. Note : les validations restent sous l\'autorité exclusive de la fédération.']},
+  {n:'Argo NFT Sport',cat:'DIGITAL',desc:'Crée et gère les actifs numériques sportifs. Entrée : moment ou athlète à tokeniser. Sortie : concept NFT, édition, circuit de vente blockchain.',
+    demo:'Quel moment ou athlète tokeniser ?',
+    tags:['NFT moment','Token athlète','Collection légende'],
+    rep:['Concept NFT : 500 exemplaires, 3 niveaux (commun/rare/légendaire), prix 15/75/250€. Blockchain : Polygon (frais réduits). Marketplace : OpenSea. Droits image à sécuriser avant mint.']},
+  {n:'Argo Valuation',cat:'FINANCE',desc:'Valorise les clubs sportifs. Entrée : données financières, effectif, infrastructure. Sortie : fourchette valorisation, projections 10 ans, recommandations.',
+    demo:'Données clés de votre club (budget, effectif, propriété) ?',
+    tags:['Valoriser mon club','Préparer cession','Due diligence'],
+    rep:['Valorisation effectuée. Méthode : actif net + goodwill sportif + revenus futurs actualisés. Fourchette : 850K–2,1M€. Audit comptable indépendant recommandé avant transaction.']},
+  {n:'Argo Culture',cat:'CULTURE',desc:'Personal branding culturel des athlètes. Entrée : identité, discipline, ambitions hors sport. Sortie : stratégie marque, collaborations, plan contenu culturel.',
+    demo:'Identité et ambitions hors sport ?',
+    tags:['Collaboration mode','Musique & sport','Contenu lifestyle'],
+    rep:['Stratégie personal brand : lifestyle athlétiique + engagement + collaborations créatives. 2 marques mode compatibles. Potentiel hors sport : 15–60K€/an selon audience. Plan 90 jours préparé.']},
+  {n:'Argo International',cat:'GLOBAL',desc:'Coordonne des projets sportifs internationaux (démonstration). Entrée : pays cible, type de projet. Sortie : conformité locale, contacts réseau, plan de déploiement.',
+    demo:'Pays cible et type de projet international ?',
+    tags:['Projet Afrique','Expansion Asie','Conformité locale'],
+    rep:['Analyse pays cible. Cadre réglementaire sport identifié. Fédération locale référencée. Langue : 9 langues disponibles. Délai déploiement estimé : 3–6 mois. Partenaire local recommandé (à confirmer terrain).']},
+];
+
+const INST_LIST = ['FIFA','UEFA','CAF','CONCACAF','CIO/IOC','WADA','UNESCO','ONU','IAAF','FIBA','World Rugby','ITF','FIA','ISU','World Aquatics','WBC','UFC','NBA','NFL','ATP','WTA','PGA Tour','Formula E','MotoGP','WRC'];
+
+/* ─── TARIFS ──────────────────────────────── */
+const PLANS = [
+  {name:'STARTER',who:'Athlète Amateur',col:'#4a5568',price:'0',per:'/mois',
+    desc:'Identité sport numérique et 1 Agent Argo pour débuter votre carrière.',
+    feats:['Profil de démonstration','1 agent en démo','Statistiques simulées','Badge de démonstration','Accès à la démo'],
+    cta:'Créer mon profil gratuit',type:'btn-ghost',note:'Aucune carte bancaire',action:'#contact',stripe:false},
+  {name:'PRO',who:'Athlète Semi-Pro',col:'#0047e1',price:'49',per:'/mois',
+    desc:'5 agents et matching sponsors. Pour l\'athlète en ascension.',
+    feats:['5 agents en démo','Médecine sport (démo)','Matching sponsors (démo)','Juridique basique (démo)','Contrats assistés (démo)','Support par email'],
+    cta:'Demander l’accès Pro — 49 €/mois',type:'btn-p',note:'Paiement en ligne non ouvert',stripe:'PRO'},
+  {name:'ELITE',who:'Professionnel',col:'#00d4ff',price:'199',per:'/mois',best:true,
+    desc:'25 agents en démo, finance et logistique (démonstration).',
+    feats:['25 agents en démo','Feuille de route carrière (démo)','Finance & patrimoine (démo)','Logistique mondiale (démo)','Médias & droits TV (démo)','Badge de démonstration','Support par email'],
+    cta:'Demander l’accès Elite — 199 €/mois',type:'btn-p',note:'Paiement en ligne non ouvert',stripe:'ELITE'},
+  {name:'CLUB',who:'Clubs & Académies',col:'#e8b800',price:'999',per:'/mois',
+    desc:'Scouting mondial (démonstration) et valorisation club (démonstration).',
+    feats:['Effectif illimité (démo)','Scouting — démo','Valorisation club — démo','Transferts assistés — démo','API fédérations — prévue','Dashboard multi-accès — prévu'],
+    cta:'Demander l’accès Club — 999 €/mois',type:'btn-gold',note:'B2B · Paiement en ligne non ouvert',stripe:'CLUB'},
+  {name:'INSTITUTION',who:'Fédérations & Comités',col:'#a78bfa',price:'Sur devis',per:'',
+    desc:'Intégration, conformité et déploiement international : cadrage sur devis.',
+    feats:['Intégration à définir','Registres officiels — à définir','API gouvernementale — à définir','Conformité — à définir','Support dédié — à définir','Co-branding — à définir'],
+    cta:'Nous contacter',type:'btn-ghost',note:'Réponse sous 24 h ouvrées',action:`mailto:${CFG.EMAIL}?subject=Demande Institution SPORTRAIN ARGO`,stripe:false},
+];
+
+/* ═══════════════════════════════════════════
+   RENDU
+   ═══════════════════════════════════════════ */
+
+// Ticker
+(()=>{
+  const el=document.getElementById('ticker');
+  const items=[...TICKER,...TICKER];
+  el.innerHTML=items.map(t=>`<span class="ti">${t} &nbsp;·&nbsp;</span>`).join('');
+})();
+
+// Disciplines photos
+(()=>{
+  const el=document.getElementById('disc-grid');
+  el.innerHTML=DISC_PHOTOS.map((p,i)=>`
+    <div class="dg-item${p.big?' span2':''}">
+      <img src="${p.url}" alt="${p.alt}" loading="${i===0?'eager':'lazy'}"/>
+      <span class="dg-badge">${p.badge}</span>
+      <div class="dg-cap">
+        <div class="dg-name">${p.name}</div>
+        <div class="dg-sub">${p.sub}</div>
+      </div>
+    </div>`).join('');
+})();
+
+// Disciplines accordéon
+(()=>{
+  const el=document.getElementById('disc-acc');
+  el.innerHTML=DISC_CATS.map((c,i)=>`
+    <div class="dcat">
+      <div class="dcat-h" onclick="toggleCat(${i})">
+        <div style="display:flex;align-items:center">
+          <span class="dcat-name">${c.n}</span>
+          <span class="dcat-count">${c.s.length}</span>
+        </div>
+        <span class="dcat-arr" id="da${i}">+</span>
+      </div>
+      <div class="dcat-body" id="db${i}">${c.s.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
+    </div>`).join('');
+})();
+
+// Agents
+(()=>{
+  const el=document.getElementById('ag-list');
+  el.innerHTML=AGENTS.map((a,i)=>`
+    <div class="ag" id="ag${i}" onclick="toggleAg(${i})">
+      <div class="ag-top">
+        <div class="ag-num">${String(i+1).padStart(2,'0')}</div>
+        <div>
+          <div class="ag-name">${a.n}</div>
+          <div class="ag-cat">Argo ${a.cat}</div>
+        </div>
+        <div class="ag-desc">${a.desc}</div>
+        <span class="ag-tag">${a.cat}</span>
+      </div>
+      <div class="ag-demo" id="ad${i}">
+        <p class="dm-prompt">${a.demo}</p>
+        <div class="dm-tags">
+          ${a.tags.map(t=>`<button class="dm-t" onclick="event.stopPropagation();setDi(${i},'${t.replace(/'/g,"\\'")}')">
+            ${t}</button>`).join('')}
+        </div>
+        <div class="dm-row">
+          <input class="dm-inp" id="di${i}" placeholder="Posez votre question..."
+            onclick="event.stopPropagation()"
+            onkeydown="if(event.key==='Enter'){event.stopPropagation();runDm(${i})}"/>
+          <button class="dm-go" onclick="event.stopPropagation();runDm(${i})">Envoyer</button>
+        </div>
+        <div class="dm-reply" id="dr${i}"></div>
+        <p class="dm-note">Exemple simulé — aucune IA connectée. <a href="#contact" style="color:var(--blue)">Demander un accès pilote</a>.</p>
+      </div>
+    </div>`).join('');
+})();
+
+// Institutions
+(()=>{
+  document.getElementById('inst-row').innerHTML=INST_LIST.map(i=>`<span class="inst">${i}</span>`).join('');
+})();
+
+// Tarifs — tous boutons opérationnels
+(()=>{
+  const el=document.getElementById('price-grid');
+  el.innerHTML=PLANS.map(p=>{
+    const stripeMap={PRO:CFG.STRIPE_PRO,ELITE:CFG.STRIPE_ELITE,CLUB:CFG.STRIPE_CLUB};
+    const link=p.action||(p.stripe?stripeMap[p.stripe]:null)||'#contact';
+    const hasStripe=p.stripe&&stripeMap[p.stripe];
+    const isExt=link&&(link.startsWith('http')||link.startsWith('mailto'));
+    return `<div class="pcard${p.best?' feat':''}">
+      <div class="p-plan" style="color:${p.col}">${p.name}</div>
+      <div class="p-who">${p.who}</div>
+      <p class="p-desc">${p.desc}</p>
+      <div class="p-price" style="color:${p.col}">${p.price}</div>
+      <div class="p-per">${p.per}</div>
+      <div class="p-sep"></div>
+      ${p.feats.map(f=>`<div class="pf">${f}</div>`).join('')}
+      <a class="btn ${p.type} btn-full" href="${link}" ${isExt?'target="_blank" rel="noopener"':''}>${p.cta}</a>
+      ${p.note?`<p class="p-note">${p.note}</p>`:''}
+    </div>`;
+  }).join('');
+})();
+
+/* ═══════════════════════════════════════════
+   INTERACTIONS
+   ═══════════════════════════════════════════ */
+function toggleCat(i){
+  const b=document.getElementById('db'+i),a=document.getElementById('da'+i);
+  const open=b.classList.contains('open');
+  b.classList.toggle('open',!open);
+  a.textContent=open?'+':'−';
+}
+function toggleAg(i){
+  document.getElementById('ad'+i).classList.toggle('open');
+  document.getElementById('ag'+i).classList.toggle('open');
+}
+function setDi(i,v){
+  const inp=document.getElementById('di'+i);
+  inp.value=v;
+  runDm(i);
+}
+function runDm(i){
+  const inp=document.getElementById('di'+i);
+  const rep=document.getElementById('dr'+i);
+  if(!inp.value.trim())return;
+  const ag=AGENTS[i];
+  rep.style.display='block';
+  rep.style.color='var(--grey)';
+  rep.textContent='Agent Argo analyse…';
+  inp.value='';
+  setTimeout(()=>{
+    const r=ag.rep[Math.floor(Math.random()*ag.rep.length)];
+    rep.innerHTML=`<strong style="color:var(--blue)">${ag.n} :</strong><br>${r}`;
+  },1300);
+}
+
+/* ═══════════════════════════════════════════
+   SIMULATEUR DE PROBABILITÉS
+   Aucun pronostic : calcul arithmétique seulement
+   ═══════════════════════════════════════════ */
+function simFormat(n, decimals){
+  return Number(n).toLocaleString('fr-FR',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+}
+function simParse(id){
+  const el=document.getElementById(id);
+  if(!el) return NaN;
+  return parseFloat(String(el.value).replace(',', '.'));
+}
+function calculerSim(){
+  const cote=simParse('simCote');
+  const mise=simParse('simMise');
+  const nb=Math.round(simParse('simNb'));
+  const note=document.getElementById('simNote');
+  if(!(cote>1) || !(mise>=0) || !(nb>=1) || nb>30){
+    ['simProb','simGain','simNet','simMoy','simNbOut','simComb','simMoyProb'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.textContent='—';
+    });
+    if(note) note.textContent='Vérifie les valeurs : cote > 1, mise ≥ 0, nombre de sélections entre 1 et 30.';
+    return;
+  }
+  const prob=100/cote;
+  document.getElementById('simProb').textContent=simFormat(prob, prob<1?2:1);
+  document.getElementById('simGain').textContent=simFormat(cote*mise,2)+' €';
+  document.getElementById('simNet').textContent=simFormat((cote-1)*mise,2)+' €';
+  const moy=Math.pow(cote,1/nb);
+  document.getElementById('simMoy').textContent=simFormat(moy,3);
+  document.getElementById('simMoyProb').textContent=simFormat(100/moy,1)+' %';
+  document.getElementById('simNbOut').textContent=String(nb);
+  document.getElementById('simComb').textContent=Math.round(Math.pow(3,nb)).toLocaleString('fr-FR');
+  if(note) note.textContent='Probabilité implicite = 1 ÷ cote. La marge du bookmaker n’est pas retirée : la probabilité réelle est encore plus faible.';
+  calculerCotesSim();
+}
+function ajouterLigneSim(){
+  const rows=document.getElementById('simRows');
+  if(!rows) return;
+  const div=document.createElement('div');
+  div.className='sim-item';
+  div.innerHTML='<div><label>Match</label><input class="sim-match" placeholder="Équipe A — Équipe B"/></div>'
+    +'<div><label>Choix</label><input class="sim-choix" placeholder="1N2"/></div>'
+    +'<div><label>Cote</label><input class="sim-cote" type="number" min="1.01" step="0.01" inputmode="decimal" placeholder="1.50"/></div>'
+    +'<button type="button" class="sim-del" aria-label="Supprimer ce match" onclick="retirerLigneSim(this)">×</button>';
+  rows.appendChild(div);
+  calculerCotesSim();
+}
+function retirerLigneSim(btn){
+  const row=btn.closest('.sim-item');
+  if(row) row.remove();
+  calculerCotesSim();
+}
+function calculerCotesSim(){
+  const inputs=Array.from(document.querySelectorAll('#simRows .sim-cote'));
+  const vals=inputs.map(i=>parseFloat(String(i.value).replace(',', '.'))).filter(v=>v>1);
+  const totEl=document.getElementById('simTot');
+  const probEl=document.getElementById('simTotProb');
+  const ecEl=document.getElementById('simEcart');
+  if(!totEl||!probEl||!ecEl) return;
+  if(vals.length===0){
+    totEl.textContent='—'; probEl.textContent='—'; ecEl.textContent='—'; return;
+  }
+  const total=vals.reduce((a,b)=>a*b,1);
+  const target=simParse('simCote');
+  totEl.textContent=simFormat(total,2);
+  probEl.textContent=simFormat(100/total,2)+' %';
+  ecEl.textContent=(target>0 && total>=target?'+':'')+simFormat(total-target,2);
+}
+const simRowsEl=document.getElementById('simRows');
+if(simRowsEl){
+  simRowsEl.addEventListener('input',calculerCotesSim);
+  ajouterLigneSim(); ajouterLigneSim(); ajouterLigneSim();
+}
+calculerSim();
+
+// Formulaire — Formspree + fallback mailto
+function sendForm(e){
+  e.preventDefault();
+  const form=e.target;
+  const btn=document.getElementById('cf-btn');
+  const ok=document.getElementById('cf-ok');
+  const email=form.querySelector('[name=email]').value;
+  const message=form.querySelector('[name=message]').value;
+  if(!email||!message)return;
+  btn.textContent='Envoi…';btn.disabled=true;
+  const endpoint=CFG.FORMSPREE;
+  const configured=endpoint&&!endpoint.includes('VOTRE_ID_ICI');
+  if(configured){
+    fetch(endpoint,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(r=>{
+        if(r.ok){ok.style.display='block';form.reset();btn.textContent='Message envoyé';}
+        else throw new Error();
+      }).catch(()=>fallback(form,btn,ok));
+  } else {fallback(form,btn,ok);}
+}
+function fallback(form,btn,ok){
+  const fd=new FormData(form);
+  const nom=fd.get('nom')||'',mail=fd.get('email')||'',msg=fd.get('message')||'';
+  window.location.href=`mailto:${CFG.EMAIL}?subject=Contact SPORTRAIN ARGO - ${encodeURIComponent(nom)}&body=${encodeURIComponent(`Nom: ${nom}\nEmail: ${mail}\nMessage: ${msg}`)}`;
+  ok.style.display='block';btn.textContent='Redirection email';
+}
+
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>{const l=document.getElementById('ld');l.style.opacity='0';setTimeout(()=>l.style.display='none',500);},1000);
+});
+
+// Nav smooth + ferme mobile
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+    document.getElementById('nm').classList.remove('open');
+  });
+});
+
+// Reveal au scroll
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:.05});
+document.querySelectorAll('.rv').forEach(r=>rvObs.observe(r));
+</script>
+</body>
+</html>
